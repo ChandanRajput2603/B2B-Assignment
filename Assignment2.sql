@@ -204,6 +204,7 @@ select * from Products;
 
 select * from Orders;
 
+
 select * from Order_Items;
 
 
@@ -321,11 +322,11 @@ from Orders;
 -- 16. find the total number of orders placed in each month
 
 select year(order_date) as order_year,
-monthname(order_date) as order_month,
-count(*) as total_orders
-from Orders
+       monthname(min(order_date)) as order_month,
+       count(*) as total_orders
+from orders
 group by year(order_date), month(order_date)
-order by order_year, month(order_date);
+order by order_year, min(order_date);
 
 
 -- 17. calculate total sales for every year
@@ -340,8 +341,8 @@ order by order_year;
 -- 18. find the month with the highest sales
 
 select year(order_date) as order_year,
-monthname(order_date) as order_month,
-sum(order_amount) as total_sales
+       monthname(min(order_date)) as order_month,
+       sum(order_amount) as total_sales
 from Orders
 group by year(order_date), month(order_date)
 order by total_sales desc
